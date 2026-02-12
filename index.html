@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Landing Page</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="#">MyBrand</a>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+        <nav class="site-nav">
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <h1>Build stunning experiences</h1>
+            <p>Simple, responsive landing page template using modern CSS layout and accessible patterns.</p>
+            <p class="hero-ctas"><a class="btn primary" href="#contact">Get Started</a> <a class="btn" href="#about">Learn More</a></p>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="card">Your product, visualized.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section container">
+        <h2>About</h2>
+        <p>Short description about the product or service. Use this area to highlight benefits.</p>
+      </section>
+
+      <section id="services" class="section container">
+        <h2>Services</h2>
+        <div class="services-grid">
+          <div class="service">Design</div>
+          <div class="service">Development</div>
+          <div class="service">Marketing</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; <span id="year"></span> MyBrand. All rights reserved.</p>
+        <div class="social">
+          <a href="#" aria-label="Twitter">Twitter</a>
+          <a href="#" aria-label="GitHub">GitHub</a>
+          <a href="#" aria-label="Dribbble">Dribbble</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Set current year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Mobile nav toggle
+      const btn = document.querySelector('.nav-toggle');
+      const nav = document.querySelector('.site-nav');
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        nav.classList.toggle('open');
+      });
+    </script>
+  </body>
+</html>
